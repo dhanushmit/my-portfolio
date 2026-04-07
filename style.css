@@ -1,0 +1,502 @@
+/* ==== Global Setup ==== */
+:root {
+    /* Dark Mode Colors (Default) */
+    --bg-color: #121218;
+    --card-color: #1e1e24;
+    --text-color: #e0e0e0;
+    --text-secondary: #a0a0a0;
+    --primary-gradient: linear-gradient(90deg, #8a4bff, #6200ea);
+    --primary-color: #8a4bff;
+    --border-color: #333;
+}
+
+.light-mode {
+    /* Light Mode Colors */
+    --bg-color: #f4f4f9;
+    --card-color: #ffffff;
+    --text-color: #121218;
+    --text-secondary: #555;
+    --primary-gradient: linear-gradient(90deg, #8a4bff, #6200ea);
+    --primary-color: #6200ea;
+    --border-color: #ddd;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+section {
+    padding: 6rem 0;
+}
+
+h1, h2, h3, h4 {
+    color: var(--text-color);
+    margin-bottom: 1rem;
+}
+
+h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+/* ==== Header / Navbar ==== */
+header {
+    background-color: var(--card-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+header nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+header ul {
+    display: flex;
+    list-style: none;
+}
+
+header ul li {
+    margin-left: 2rem;
+}
+
+header ul li a {
+    color: var(--text-secondary);
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+header ul li a:hover {
+    color: var(--primary-color);
+}
+
+.theme-btn {
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    padding: 0.5rem 0.6rem;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+.theme-btn:hover {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* ==== Buttons ==== */
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.8rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background: var(--primary-gradient);
+    color: #fff;
+}
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(138, 75, 255, 0.3);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+.btn-secondary:hover {
+    background: var(--primary-color);
+    color: #fff;
+}
+
+/* ==== Hero Section ==== */
+
+#hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: row; /* Arranges items side-by-side */
+    justify-content: space-between; /* Pushes text and image apart */
+    align-items: center; /* Vertically centers them */
+    padding-top: 8rem; 
+}
+.hero-content {
+    flex: 1; /* Allows the text content to grow */
+    padding-right: 2rem; /* Adds space between text and image */
+    text-align: left; /* Aligns all text to the left */
+}
+
+.hero-image {
+    flex-shrink: 0; /* Prevents the image from shrinking */
+    margin-top: 0; /* Removes the top margin we added before */
+}
+#hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.hero-bio {
+    max-width: 600px;
+    margin: 0 auto 2rem auto;
+   margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    justify-content: flex-start; /* Align buttons to the left */
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.hero-socials a {
+    font-size: 1.5rem;
+    margin: 0 0.75rem;
+    margin: 0 1.5rem 0 0;
+    color: var(--text-secondary);
+    transition: color 0.3s;
+}
+.hero-socials a:hover {
+    color: var(--primary-color);
+}
+
+/* ==== About Section ==== */
+.about-content {
+    display: flex;
+    gap: 3rem;
+    align-items: flex-start;
+}
+
+.about-text {
+    flex: 2;
+}
+
+.about-skills {
+    flex: 1;
+    display: grid;
+    gap: 1rem;
+}
+
+.skill-box {
+    background: var(--card-color);
+    padding: 1.5rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+.skill-box h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+.skill-box p {
+    color: var(--text-secondary);
+    margin-bottom: 0;
+    font-size: 0.9rem;
+}
+
+/* ==== Projects Section ==== */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.project-card {
+    background: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 2rem;
+    transition: all 0.3s;
+}
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.project-card h3 {
+    color: var(--text-color);
+}
+
+.project-tech {
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+}
+.project-tech span {
+    background: var(--bg-color);
+    color: var(--primary-color);
+    padding: 0.3rem 0.7rem;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    margin-right: 0.5rem;
+    display: inline-block;
+    margin-top: 0.5rem;
+}
+
+.project-links .btn {
+    padding: 0.5rem 1.2rem;
+    font-size: 0.9rem;
+}
+
+/* ==== Experience & Education Timeline ==== */
+.timeline {
+    position: relative;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.timeline::after { /* The center line */
+    content: '';
+    position: absolute;
+    width: 3px;
+    background: var(--border-color);
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -1.5px;
+}
+
+.timeline-item {
+    padding: 1rem 3rem;
+    position: relative;
+    width: 50%;
+}
+
+.timeline-item:nth-child(odd) {
+    left: 0;
+    padding-right: 4rem;
+    text-align: right;
+}
+
+.timeline-item:nth-child(even) {
+    left: 50%;
+    padding-left: 4rem;
+    text-align: left;
+}
+
+.timeline-item::after { /* The circle on the timeline */
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    right: -8px;
+    background-color: var(--primary-color);
+    border: 3px solid var(--bg-color);
+    top: 20px;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.timeline-item:nth-child(even)::after {
+    left: -8px;
+}
+
+.timeline-item h4 {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+}
+.timeline-company {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.25rem;
+}
+.timeline-date {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+.timeline-item p {
+    font-size: 0.95rem;
+    margin-bottom: 0;
+}
+
+
+/* ==== Contact Section ==== */
+.contact-content {
+    display: flex;
+    gap: 3rem;
+}
+
+.contact-info {
+    flex: 1;
+}
+.contact-info ul {
+    list-style: none;
+    margin-top: 2rem;
+}
+.contact-info li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+}
+.contact-info li i {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+}
+
+.contact-form {
+    flex: 2;
+    background: var(--card-color);
+    padding: 2.5rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+.contact-form h3 {
+    margin-bottom: 2rem;
+}
+.form-group {
+    margin-bottom: 1.5rem;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Poppins', sans-serif;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+/* ==== Footer ==== */
+footer {
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 4rem;
+    border-top: 1px solid var(--border-color);
+}
+footer p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* ==== Responsive Design ==== */
+@media (max-width: 768px) {
+    header nav {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .about-content, .contact-content {
+        flex-direction: column;
+    }
+    .timeline::after {
+        left: 20px;
+    }
+    .timeline-item {
+        width: 100%;
+        padding-left: 4rem;
+        padding-right: 1rem;
+        text-align: left !important;
+    }
+    .timeline-item:nth-child(odd) {
+        left: 0;
+    }
+    .timeline-item:nth-child(even) {
+        left: 0;
+    }
+    .timeline-item::after {
+        left: 12px;
+    }
+    /* Add these for the new hero layout */
+    #hero {
+        flex-direction: column-reverse; /* Stacks image ON TOP of text */
+        text-align: center;
+        padding-top: 6rem; /* Adjust padding for mobile */
+    }
+    .hero-content {
+        text-align: center; /* Re-center text on mobile */
+        padding-right: 0; 
+    }
+    .hero-bio {
+         margin-left: auto; /* Re-center the bio */
+         margin-right: auto;
+    }
+    .hero-buttons {
+        justify-content: center; /* Re-center buttons */
+    }
+    .hero-socials a {
+        margin: 0 0.75rem; /* Reset social icon margins */
+    }
+    .hero-image {
+        margin-bottom: 2rem; /* Add space below image */
+    }
+}
+/* ==== Hero Profile Image ==== */
+.hero-image {
+    margin-top: 3rem; /* Adds space between your buttons/socials and the image */
+}
+
+.hero-image img {
+    width: 250px;  /* Set the width */
+    height: 250px; /* Set the height */
+    border-radius: 50%; /* This is what makes it a circle! */
+    object-fit: cover;  /* Prevents the image from stretching */
+    border: 5px solid var(--primary-color); /* Adds the colored border */
+    box-shadow: 0 0 25px rgba(138, 75, 255, 0.3); /* Adds a subtle glow like the template */
+}
