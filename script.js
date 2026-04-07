@@ -53,6 +53,28 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // ==== Clickable Project Cards ====
+    const clickableCards = document.querySelectorAll('.project-card[data-href]');
+
+    clickableCards.forEach(card => {
+        const href = card.getAttribute('data-href');
+        if (!href) return;
+
+        const openCardLink = (event) => {
+            const clickedInteractive = event.target.closest('a, button, input, textarea, select, label');
+            if (clickedInteractive) return;
+            window.open(href, '_blank', 'noopener');
+        };
+
+        card.addEventListener('click', openCardLink);
+        card.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                window.open(href, '_blank', 'noopener');
+            }
+        });
+    });
+
     // ==== Download Resume Button ====
     // IMPORTANT: Replace 'path/to/your-resume.pdf' with the actual path to your resume file.
     const downloadBtn = document.getElementById('download-resume');

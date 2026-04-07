@@ -261,6 +261,9 @@ header ul li a:hover {
     border-radius: 10px;
     padding: 2rem;
     transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
 }
 .project-card:hover {
     transform: translateY(-5px);
@@ -269,6 +272,19 @@ header ul li a:hover {
 
 .project-card h3 {
     color: var(--text-color);
+}
+
+.project-card p {
+    flex: 1;
+}
+
+.clickable-card {
+    cursor: pointer;
+}
+
+.clickable-card:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 4px;
 }
 
 .project-tech {
@@ -289,6 +305,13 @@ header ul li a:hover {
 .project-links .btn {
     padding: 0.5rem 1.2rem;
     font-size: 0.9rem;
+}
+
+.project-links {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
 }
 
 /* ==== Experience & Education Timeline ==== */
